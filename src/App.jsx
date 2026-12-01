@@ -10,33 +10,33 @@ import Footer from "./components/Footer"
 function App() {
   return (
     <>
-      <Navbar />
-
       <Routes>
-        <Route 
-          path="/" 
-          element={<Home />}
-        />
+        <Route element={<Navbar />}>
+          <Route 
+            path="/" 
+            element={<Home />}
+          />
 
-        <Route 
-          path="/products/:id"
-          element={
-              <ProductDetail/>
-          }  
-        />
+          <Route 
+            path="/products/:id"
+            element={
+                <ProductDetail/>
+            }  
+          />
 
-        <Route
-            path="/login"
-            element={<Login />}
-        />
+          <Route
+              path="/login"
+              element={<Login />}
+          />
 
-        <Route 
-          path="/users" 
-          element={
-            <ProtectedRoute>
-              <Users />
-            </ProtectedRoute>} 
-        />
+          <Route 
+            path="/users" 
+            element={
+              <ProtectedRoute>
+                <Users />
+              </ProtectedRoute>} 
+          />
+        </Route>
       </Routes>
 
       <Footer />
