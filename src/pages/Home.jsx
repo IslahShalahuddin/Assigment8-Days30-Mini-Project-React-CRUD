@@ -216,6 +216,7 @@ function Home(){
                         editingProduct={editingProduct}
                         setProducts={setProducts}
                         onDelete={handleDelete}
+                        isloggedIn={!!token}
                     />
 
                     {/* PAGINATION */}

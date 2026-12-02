@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import EditProductForm from "./EditProductForm";
 
-function ProductCard({ product, onEdit, editingProduct, setProducts, onDelete }) {
+function ProductCard({ product, onEdit, editingProduct, setProducts, onDelete, isloggedIn }) {
     const isEditing = editingProduct?.id === product.id;
 
     return (
@@ -42,21 +42,25 @@ function ProductCard({ product, onEdit, editingProduct, setProducts, onDelete })
                                 ${product.price}
                             </p>  
                         </div>
-                        <div className="flex gap-2 w-full">
-                            <button
-                                onClick={() => onEdit(isEditing ? null : product)}
-                                className="flex-1 rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-500"
-                            >
-                                Edit
-                            </button>
+                        {isloggedIn && (
+                            <div className="flex gap-2 w-full pt-2">
+                                {isloggedIn && (
+                                    <button
+                                        onClick={() => onEdit(isEditing ? null : product)}
+                                        className="flex-1 rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-500"
+                                    >
+                                        Edit
+                                    </button>
+                                )}
 
-                            <button
-                                onClick={() => onDelete(product.id)}
-                                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-500"
-                            >
-                                Delete
-                            </button>
-                        </div>
+                                <button
+                                    onClick={() => onDelete(product.id)}
+                                    className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-500"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        )}
                         <div className="mt-2 flex justify-start">
                             <Link
                                 to={`/products/${product.id}`}
