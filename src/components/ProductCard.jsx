@@ -42,23 +42,25 @@ function ProductCard({ product, onEdit, editingProduct, setProducts, onDelete })
                                 ${product.price}
                             </p>  
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 w-full">
                             <button
                                 onClick={() => onEdit(isEditing ? null : product)}
-                                className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-500"
+                                className="flex-1 rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-500"
                             >
                                 Edit
                             </button>
 
                             <button
                                 onClick={() => onDelete(product.id)}
-                                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-500"
+                                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-500"
                             >
                                 Delete
                             </button>
+                        </div>
+                        <div className="mt-2 flex justify-start">
                             <Link
                                 to={`/products/${product.id}`}
-                                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                                className="block w-full text-center rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
                             >
                                 Details →
                             </Link>

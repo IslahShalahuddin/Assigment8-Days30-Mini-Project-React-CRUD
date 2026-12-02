@@ -99,23 +99,18 @@ function Home(){
     }
     
     // 1. Filter produk berdasarkan kategori
-    const filteredProducts = selectedCategory === "all"
-        ? products
-        : products.filter(
-            (product) => product.category === selectedCategory
-        );
 
     // 2. Hitung jumlah halaman berdasarkan hasil filter
     const totalPages = Math.ceil(
-        filteredProducts.length / itemPerPage
+        products.length / itemPerPage
     );
 
     // 3. Tentukan indeks produk yang akan ditampilkan
     const indexOfLastProduct = currentPage * itemPerPage;
-    const indexOfFirstProduct = indexOfLastProduct - itemPerPage;
+    const indexOfFirstProduct = indexOfLastProduct - itemPerPage;   
 
     // 4. Ambil produk sesuai halaman
-    const currentProduct = filteredProducts.slice(
+    const currentProduct = products.slice(
         indexOfFirstProduct,
         indexOfLastProduct
     );
@@ -184,7 +179,7 @@ function Home(){
                         </div>
 
                         <p className="text-sm text-gray-400">
-                            Showing {filteredProducts.length} products
+                            Showing {products.length} products
                         </p>
                     </div>
 
@@ -197,12 +192,14 @@ function Home(){
                         />
 
                         {/* ADD PRODUCT FORM */}
-                        <button
-                            onClick={handleAddProduct}
-                            className="w-fit rounded-full bg-indigo-600 px-5 py-3 font-semibold transition hover:bg-indigo-500"
-                        >
-                            {showForm ? "Cancel" : "+ Add Product"}
-                        </button>
+                        {token && (
+                            <button
+                                onClick={handleAddProduct}
+                                className="w-fit rounded-full bg-indigo-600 px-5 py-3 font-semibold transition hover:bg-indigo-500"
+                            >
+                                {showForm ? "Cancel" : "+ Add Product"}
+                            </button>
+                        )}    
                     </div>
 
                     {showForm && (
