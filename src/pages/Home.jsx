@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { 
     getProducts, 
     getCategories,
+    getProductsByCategory,
     deleteProduct
 } from "../services/productService"
 import ProductList from "../components/ProductList";
@@ -47,22 +48,45 @@ function Home(){
     useEffect(() => {
         async function fetchProducts() {
             try {
-                const productData = await getProducts();
-                const categoryData = await getCategories()
+                setLoading(true);
+                setError("");
+
+                let productData;
+
+                if (selectedCategory === "all") {
+                    productData = await getProducts();
+                } else {
+                    productData = await getProductsByCategory(
+                        selectedCategory
+                    );
+                }
+
                 setProducts(productData);
-                setCategories(categoryData)
+
             } catch (error) {
                 setError(error.message);
             } finally {
                 setLoading(false);
-
             }
         }
         fetchProducts();
+    }, [selectedCategory, currentPage]);
+
+    useEffect(() => {
+        async function fetchCategories() {
+            try {
+                const categoryData = await getCategories();
+                setCategories(categoryData);
+            } catch (error) {
+                setError(error.message);
+            }
+        }
+
+        fetchCategories();
     }, []);
 
-    if (loading) {
-        return <Loading />
+    if (loading && products.length === 0) {
+    return <Loading />;
     }
 
     if (error) {

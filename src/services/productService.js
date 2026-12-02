@@ -23,3 +23,9 @@ export function updateProduct(id, product) {
 export function deleteProduct(id) {
     return deleteData(`/products/${id}`);
 }
+
+export function getProductsByCategory(category) {
+    return getData(
+        `/products/category/${encodeURIComponent(category)}`
+    );
+}
