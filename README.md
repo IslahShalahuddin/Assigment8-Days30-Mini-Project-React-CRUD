@@ -212,11 +212,15 @@ This project applies several React concepts:
 - Protected Routes
 - Component-Based Styling with Tailwind CSS
 
-## 9. Repository
+## 9. Repository & Deployment
 
 **GitHub Repository:**
 
 [https://github.com/IslahShalahuddin/Assigment8-Days30-Mini-Project-React-CRUD](https://github.com/IslahShalahuddin/Assigment8-Days30-Mini-Project-React-CRUD)
+
+**Link Deployment**
+
+[Deployment Netlify](https://dibitechs.netlify.app/)
 
 ## 10. Author
 
