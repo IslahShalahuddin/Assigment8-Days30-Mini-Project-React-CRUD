@@ -6,7 +6,7 @@
 - Framework: React + Vite
 - Device: Desktop
 - Initial Commit: e47138f [Hash commit Feat: Remove meta description and robots tags]
-- Final Commit: [Hash commit akhir]
+- Final Commit: 
 
 ### 2. Baseline Audit (Before)
 
@@ -72,5 +72,21 @@ Audit Evidence:
 - Result: Label formulir login telah terhubung dengan input yang sesuai. Skor Accessibility Lighthouse: 95.
 
 ### 9. SEO Testing
-- Check performed:Memeriksa judul halaman, meta description, dan validitas robots.txt menggunakan Lighthouse.
-- Result: File robots.txt telah ditambahkan untuk mengizinkan crawler mesin pencari mengakses website.
+- Check performed: 
+  - Menjalankan audit SEO menggunakan Lighthouse.
+  - Memeriksa judul halaman pada halaman utama dan halaman detail produk.
+  - Memeriksa validitas file robots.txt.
+- Result: 
+  - Menambahkan dynamic page title pada ProductDetail.jsx agar judul halaman menyesuaikan nama produk.
+  - Menambahkan file public/robots.txt dengan aturan User-agent: * dan Allow: /.
+  - Memperbaiki masalah robots.txt yang ditemukan pada audit Lighthouse awal.
+
+### 10. Reproduction Steps
+1. Buka website DibiTech yang sudah di-deploy melalui Netlify.
+2. Buka Chrome DevTools dengan menekan F12.
+3. Pilih tab Lighthouse.
+4. Pilih kategori Performance, Accessibility, dan SEO.
+5. Pilih mode Desktop.
+6. Klik Analyze page load.
+7. Catat hasil audit Performance, Accessibility, dan SEO.
+8. Bandingkan hasil audit After dengan hasil Before yang telah didokumentasikan pada PERFORMANCE.md.
