@@ -35,11 +35,11 @@ Audit Evidence:
 
 ### 5. After Optimization
 
-| Run      | LCP | CLS | TBT |
-| After1   | ... | ... | ... |
-| After2   | ... | ... | ... |
-| After3   | ... | ... | ... |
-| Median   | ... | ... | ... |
+| Run      | LCP | CLS  | TBT |
+| After1   | 1.1s| 0.117| 0ms |
+| After2   | 1.1s| 0.117| 0ms |
+| After3   | 1.1s| 0.117| 0ms |
+| Median   | 1.1s| 0.117| 0ms |
 
 Audit Evidence:
 - [After1](public/After1.png)
