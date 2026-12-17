@@ -21,6 +21,8 @@ function ProductCard({ product, onEdit, editingProduct, setProducts, onDelete, i
                             <img
                                 src={product.image}
                                 alt={product.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
                             />
                         </div>

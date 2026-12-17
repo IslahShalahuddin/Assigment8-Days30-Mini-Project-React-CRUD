@@ -27,6 +27,15 @@ function ProductDetail() {
         fetchProduct();
     }, [id]);
 
+    // Mengubah title berdasarkan produk
+    useEffect(() => {
+        if (product) {
+            document.title = `${product.title} | Dibitech`;
+        } else {
+            document.title = "Dibitech | Discover Digital Products";
+        }
+    }, [product]);
+
         if (loading) {
             return <Loading />;
         }
@@ -58,6 +67,8 @@ function ProductDetail() {
                         <img
                             src={product.image}
                             alt={product.title}
+                            loading="lazy"
+                            decoding="async"
                             className="max-h-96 w-full object-contain"
                         />
                     </div>

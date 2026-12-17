@@ -55,11 +55,14 @@ function Login(){
                 <form onSubmit={handleLogin} className="space-y-5">
 
                     <div>
-                        <label className="mb-2 block text-sm text-gray-300">
+                        <label 
+                            htmlFor="username"
+                            className="mb-2 block text-sm text-gray-300">
                             Username
                         </label>
 
                         <input
+                            id="username"
                             type="text"
                             placeholder="Enter your username"
                             value={username}
@@ -69,11 +72,14 @@ function Login(){
                     </div>
 
                     <div>
-                        <label className="mb-2 block text-sm text-gray-300">
+                        <label 
+                            htmlFor="password"
+                            className="mb-2 block text-sm text-gray-300">
                             Password
                         </label>
 
                         <input
+                            id="password"
                             type="password"
                             placeholder="Enter your password"
                             value={password}
