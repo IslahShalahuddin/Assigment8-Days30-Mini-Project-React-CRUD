@@ -25,7 +25,8 @@ Audit Evidence:
 - Problem found: Gambar produk belum menggunakan teknik lazy loading dan asynchronous decoding.
 - Evidence from DevTools:  Pemeriksaan kode sebelum optimasi menunjukkan elemen gambar produk belum menggunakan atribut loading="lazy" dan decoding="async".
 - Root cause: Gambar produk berpotensi dimuat lebih awal meskipun belum terlihat di layar, sehingga pemuatan gambar belum optimal.
-- Target metric: TBT (Total Blocking Time) dan optimalisasi pemuatan gambar.
+- Target: Mengoptimalkan pemuatan gambar produk. 
+- metric: Monitored: LCP, CLS, dan TBT.
 
 ### 4. Optimization Implementation
 - File changed:
@@ -36,7 +37,6 @@ Audit Evidence:
   - public/robots.txt
 
 - Code changes:
-  - Menambahkan judul halaman website pada elemen title.
   - Menambahkan lazy loading dan decoding asinkron pada gambar produk.
   - Menambahkan atribut htmlFor dan id untuk menghubungkan label dengan input.
   - Menambahkan judul halaman dinamis berdasarkan detail produk.
