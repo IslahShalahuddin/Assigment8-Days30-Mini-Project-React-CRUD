@@ -22,16 +22,26 @@ Audit Evidence:
 - [Before3](public/Before3.png)
 
 ### 3. Problem Analysis
-- Problem found:
-- Evidence from DevTools:
-- Root cause:
-- Target metric:
+- Problem found: Gambar produk belum menggunakan teknik lazy loading dan asynchronous decoding.
+- Evidence from DevTools:  Pemeriksaan elemen gambar pada ProductCard.jsx menunjukkan belum adanya atribut loading="lazy" dan decoding="async".
+- Root cause: Gambar produk berpotensi dimuat lebih awal meskipun belum terlihat di layar, sehingga pemuatan gambar belum optimal.
+- Target metric: TBT (Total Blocking Time) dan optimalisasi pemuatan gambar.
 
 ### 4. Optimization Implementation
 - File changed:
+  - index.html
+  - src/components/ProductCard.jsx
+  - src/pages/Login.jsx
+  - src/pages/ProductDetail.jsx
 - Code changes:
+  - Menambahkan meta viewport untuk mendukung tampilan responsif pada berbagai ukuran layar.
+  - Menambahkan judul halaman website pada elemen title.
+  - Menambahkan lazy loading dan decoding asinkron pada gambar produk.
+  - Menambahkan atribut htmlFor dan id untuk menghubungkan label dengan input.
+  - Menambahkan judul halaman dinamis berdasarkan detail produk.
 - Reason for optimization:
-- Commit / Diff: [Link]
+  - Mendukung tampilan responsif, Mengoptimalkan pemuatan gambar, meningkatkan aksesibilitas, dan memberikan judul halaman yang relevan untuk SEO.
+- Commit / Diff: [https://github.com/IslahShalahuddin/Assigment8-Days30-Mini-Project-React-CRUD/compare/e47138f...live-coding-selesai]
 
 ### 5. After Optimization
 
@@ -48,19 +58,19 @@ Audit Evidence:
 
 ### 6. Before vs After
 
-| Metric| Before| After | Difference|
-| LCP   | ...   | ...   | ...       |
-| CLS   | ...   | ...   | ...       |
-| TBT   | ...   | ...   | ...       |
+| Metric| Before| After | Difference      |
+| LCP   | 1.1s  | 1.1s  | 0s (tetap)      |
+| CLS   | 0.117 | 0.117 | 0 (tetap)       |
+| TBT   | 20ms  | 0ms   | -20ms (membaik) |
 
 ### 7. Functional Testing
-- User flow tested:
-- Result:
+- User flow tested: Melihat daftar produk, membuka halaman detail produk, dan melakukan login.
+- Result: Seluruh fitur yang diuji berjalan sesuai harapan.
 
 ### 8. Accessibility Testing
-- Check performed:
-- Result:
+- Check performed: Memeriksa hubungan label dan input pada formulir login serta menjalankan audit Accessibility menggunakan Lighthouse.
+- Result: Label formulir login telah terhubung dengan input yang sesuai. Skor Accessibility Lighthouse: 95.
 
 ### 9. SEO Testing
-- Check performed:
-- Result:
+- Check performed:Memeriksa judul halaman, meta description, dan validitas robots.txt menggunakan Lighthouse.
+- Result: File robots.txt telah ditambahkan untuk mengizinkan crawler mesin pencari mengakses website.
