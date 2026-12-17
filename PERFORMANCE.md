@@ -26,7 +26,7 @@ Audit Evidence:
 - Evidence from DevTools:  Pemeriksaan kode sebelum optimasi menunjukkan elemen gambar produk belum menggunakan atribut loading="lazy" dan decoding="async".
 - Root cause: Gambar produk berpotensi dimuat lebih awal meskipun belum terlihat di layar, sehingga pemuatan gambar belum optimal.
 - Target: Mengoptimalkan pemuatan gambar produk. 
-- metric: Monitored: LCP, CLS, dan TBT.
+- Metrics monitored: LCP, CLS, dan TBT.
 
 ### 4. Optimization Implementation
 - File changed:
@@ -82,6 +82,7 @@ Audit Evidence:
   - Menambahkan dynamic page title pada ProductDetail.jsx agar judul halaman menyesuaikan nama produk.
   - Menambahkan file public/robots.txt dengan aturan User-agent: * dan Allow: /.
   - Memperbaiki masalah robots.txt yang ditemukan pada audit Lighthouse awal.
+  - Skor SEO Lighthouse setelah optimasi: 92.
 
 ### 10. Reproduction Steps
 1. Buka website DibiTech yang sudah di-deploy melalui Netlify.
