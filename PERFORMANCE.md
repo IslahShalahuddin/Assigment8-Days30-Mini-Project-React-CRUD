@@ -6,7 +6,7 @@
 - Framework: React + Vite
 - Device: Desktop
 - Initial Commit: e47138f [Hash commit Feat: Remove meta description and robots tags]
-- Final Commit: 
+- Final Commit:  [Hash commit Feat: ]
 
 ### 2. Baseline Audit (Before)
 
@@ -23,7 +23,7 @@ Audit Evidence:
 
 ### 3. Problem Analysis
 - Problem found: Gambar produk belum menggunakan teknik lazy loading dan asynchronous decoding.
-- Evidence from DevTools:  Pemeriksaan elemen gambar pada ProductCard.jsx menunjukkan belum adanya atribut loading="lazy" dan decoding="async".
+- Evidence from DevTools:  Pemeriksaan kode sebelum optimasi menunjukkan elemen gambar produk belum menggunakan atribut loading="lazy" dan decoding="async".
 - Root cause: Gambar produk berpotensi dimuat lebih awal meskipun belum terlihat di layar, sehingga pemuatan gambar belum optimal.
 - Target metric: TBT (Total Blocking Time) dan optimalisasi pemuatan gambar.
 
@@ -33,12 +33,14 @@ Audit Evidence:
   - src/components/ProductCard.jsx
   - src/pages/Login.jsx
   - src/pages/ProductDetail.jsx
+  - public/robots.txt
+
 - Code changes:
-  - Menambahkan meta viewport untuk mendukung tampilan responsif pada berbagai ukuran layar.
   - Menambahkan judul halaman website pada elemen title.
   - Menambahkan lazy loading dan decoding asinkron pada gambar produk.
   - Menambahkan atribut htmlFor dan id untuk menghubungkan label dengan input.
   - Menambahkan judul halaman dinamis berdasarkan detail produk.
+  - Menambahkan file robots.txt untuk memberikan aturan akses kepada crawler mesin pencari.
 - Reason for optimization:
   - Mendukung tampilan responsif, Mengoptimalkan pemuatan gambar, meningkatkan aksesibilitas, dan memberikan judul halaman yang relevan untuk SEO.
 - Commit / Diff: [https://github.com/IslahShalahuddin/Assigment8-Days30-Mini-Project-React-CRUD/compare/e47138f...live-coding-selesai]
